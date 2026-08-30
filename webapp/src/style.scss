@@ -1,7 +1,6 @@
 $image-width: 53px;
-$post-content-max-width: 540px;
-$post-content-border-radius: 6px;
-
+$post-content-max-width: 680px;
+$post-content-border-radius: 8px;
 
 .post, .post-right__container .post, .ThreadViewer .post {
     .post__content {
@@ -11,8 +10,9 @@ $post-content-border-radius: 6px;
 
     .post__body {
         max-width: $post-content-max-width;
-        padding: 0.4em 0.8em 0.6em !important;
+        padding: 0.5em 0.9em 0.6em !important;
         border-radius: $post-content-border-radius;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
 
         .post-collapse__show-more {
             padding-right: 0;
@@ -26,31 +26,43 @@ $post-content-border-radius: 6px;
 
 body.mm-chat-ui--light-theme {
     .post:not(.post--system) .post__body {
-        background: rgba(61, 60, 64, 0.04) !important;
-        //box-shadow: 0 2px 2px rgba(160, 172, 182, 0.5);
+        background: rgba(61, 60, 64, 0.05) !important;
         border: 1px solid rgba(160, 172, 182, 0.25);
     }
 }
 body.mm-chat-ui--dark-theme {
     .post:not(.post--system) .post__body {
         background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1);
         a {
             color: rgb(90, 180, 255);
         }
     }
 }
 
-
-// Current user's posts
+// Current user's posts (differentiated subtle green background)
 body.mm-chat-ui--light-theme .post.current--user .post__body {
-    background-color: rgba(239, 253, 222, .82) !important;
-    //box-shadow: 0 2px 2px rgba(193, 218, 162, .75);
-    border: 1px solid rgba(193,218,162,0.4);
+    background-color: rgba(220, 248, 198, .85) !important;
+    border: 1px solid rgba(180, 220, 150, 0.4);
 }
 body.mm-chat-ui--dark-theme .post.current--user .post__body {
-    background-color: rgba(86, 164, 240, .3) !important;
+    background-color: rgba(38, 85, 133, .45) !important;
+    border: 1px solid rgba(86, 164, 240, 0.3);
 }
 
+// Bot posts (differentiated subtle highlight)
+.post.post--bot .post__body,
+.post.bot--post .post__body,
+.post:has(.Tag--bot) .post__body {
+    background-color: rgba(0, 122, 255, 0.09) !important;
+    border-left: 4px solid #007aff !important;
+    border-radius: $post-content-border-radius !important;
+}
+
+// Smooth transitions
+.post {
+    transition: background-color 0.2s ease;
+}
 
 // Post Menus
 @media screen and (min-width: 769px) {
@@ -61,7 +73,6 @@ body.mm-chat-ui--dark-theme .post.current--user .post__body {
         left: calc(#{$image-width} + #{$post-content-max-width} + 1em);
     }
 }
-
 
 // Thread Footer
 .post__body .ThreadFooter {
@@ -81,14 +92,12 @@ body.mm-chat-ui--dark-theme .post.current--user .post__body {
     }
 }
 
-
 // OpenGraph Remove Button
 .post .PostAttachmentOpenGraph button.remove-button {
     top: 2px;
     right: 2px;
     left: auto;
 }
-
 
 // HR
 .post__body .post-message__text-container .post-message__text hr {
